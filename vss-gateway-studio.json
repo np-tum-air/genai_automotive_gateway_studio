@@ -1,0 +1,422 @@
+[
+  {
+    "id": "f5f3042577414fdb",
+    "type": "tab",
+    "label": "VSS Gateway Studio v3 \u2014 CAN FD / AVTP",
+    "disabled": false,
+    "info": "Set OPENAI_API_KEY for multimodal LLM extraction"
+  },
+  {
+    "id": "db0e192308b547cd",
+    "type": "http in",
+    "z": "f5f3042577414fdb",
+    "name": "GET /vss-gateway",
+    "x": 130,
+    "y": 80,
+    "wires": [
+      [
+        "fca8e5e47b234798"
+      ]
+    ],
+    "url": "/vss-gateway-v3",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "fca8e5e47b234798",
+    "type": "function",
+    "z": "f5f3042577414fdb",
+    "name": "/vss-gateway handler",
+    "x": 490,
+    "y": 80,
+    "wires": [
+      [
+        "a37c1e5be9ed4a16"
+      ]
+    ],
+    "func": "msg.headers={\"Content-Type\":\"text/html; charset=utf-8\",\"Cache-Control\":\"no-store\"};msg.payload=\"<!DOCTYPE html>\\n<html lang=\\\"en\\\"><head><meta charset=\\\"UTF-8\\\"><meta name=\\\"viewport\\\" content=\\\"width=device-width,initial-scale=1\\\"><title>VSS Gateway Studio \\u2014 CAN FD / AVTP edition</title>\\n<style>\\n:root{font-family:Inter,system-ui,Arial,sans-serif;color:#e9eef9;background:#0b1020}*{box-sizing:border-box}body{margin:0}header{padding:22px 30px;background:#131b30;border-bottom:1px solid #29354c;display:flex;justify-content:space-between;align-items:center}h1{margin:0;font-size:23px}small,.muted{color:#9aabc6}.badge{padding:7px 12px;border-radius:30px;background:#123e39;color:#80f0c5}main{max-width:1450px;margin:auto;padding:24px;display:grid;grid-template-columns:330px 1fr;gap:20px}.panel{background:#151e32;border:1px solid #2c3a53;border-radius:14px;padding:20px;margin-bottom:18px}h2{font-size:17px;margin:0 0 14px}h3{font-size:14px}label{display:block;font-size:12px;color:#afc0da;margin:12px 0 6px}textarea,input,select{width:100%;padding:10px 12px;background:#0d1528;border:1px solid #364760;border-radius:8px;color:#e9eef9;font:inherit}textarea{min-height:110px;resize:vertical}button{background:#376df2;border:0;border-radius:8px;color:white;padding:10px 14px;font-weight:600;cursor:pointer}button.secondary{background:#263753}button:disabled{opacity:.5;cursor:wait}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button{background:#263753}.tabs button.active{background:#376df2}.hidden{display:none}.node{padding:13px;border:1px solid #3b567d;background:#1b2a46;border-radius:9px;margin:8px 0;cursor:pointer}.node.selected{border-color:#60a5fa;background:#223b61}.node .meta{font-size:12px;color:#9db1ce;margin-top:5px}.tree{border-left:2px solid #3a5477;padding-left:16px}.maprow{display:grid;grid-template-columns:1fr 32px 1fr;gap:12px;align-items:center;margin:10px 0}.arrow{text-align:center;color:#75a8ff}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1222;border:1px solid #34445e;border-radius:8px;padding:15px;min-height:120px;color:#9de9c0}.pill{font-size:11px;color:#a8cbff;background:#20375c;border-radius:5px;padding:3px 7px}.status{min-height:24px;color:#8fe6c1;font-size:13px}.flow{display:flex;align-items:center;gap:8px;margin-bottom:20px}.flow span{flex:1;text-align:center;background:#1b2b47;border:1px solid #45618b;padding:16px 5px;border-radius:9px;font-size:13px}.flow b{color:#7fa9ed}.mapping{padding:12px;border-bottom:1px solid #2d3b51}.mapping:last-child{border:0}.mapping input{margin-top:7px}.hint{font-size:12px;color:#9aabc6;line-height:1.5}@media(max-width:900px){main{grid-template-columns:1fr}.maprow{grid-template-columns:1fr}.arrow{display:none}header{padding:18px}}\\n</style></head><body><header><div><h1>\\ud83d\\ude98 VSS Gateway Studio</h1><small>Requirements \\u2192 Vehicle Signal Specification \\u2192 Platform adapter</small></div><span class=\\\"badge\\\">Node-RED \\u00b7 Prototype</span></header>\\n<main><aside>\\n<section class=\\\"panel\\\"><h2>1. Requirements input</h2><label>Vehicle requirements (natural language)</label><textarea id=\\\"requirements\\\" placeholder=\\\"Vehicle speed in km/h, battery state of charge in %, cabin temperature in \\u00b0C...\\\">Extract vehicle speed, longitudinal acceleration and cabin temperature from a synthetic telemetry interface.</textarea><label>Visual requirement (optional image)</label><input id=\\\"image\\\" type=\\\"file\\\" accept=\\\"image/png,image/jpeg,image/webp\\\"><p class=\\\"hint\\\">Images are analyzed when an OpenAI-compatible API key is configured on the Node-RED server.</p><button id=\\\"extract\\\">Extract VSS signals</button></section>\\n<section class=\\\"panel\\\"><h2>2. Target platform</h2><label>Deployment platform</label><select id=\\\"platform\\\"><option>Zonal controller</option><option>Central processing server</option><option>Digital twin simulator</option><option selected>Testbench</option><option>Custom application</option></select><label>Target transport \\u2014 CAN FD / AVTP edition</label><div style=\\\"display:flex;gap:8px;flex-wrap:wrap;margin:8px 0\\\"><button type=\\\"button\\\" id=\\\"pickCan\\\">CAN FD / DBC</button><button type=\\\"button\\\" id=\\\"pickAvtp\\\">IEEE 1722 AVTP</button></div><select id=\\\"protocol\\\"><option value=\\\"mqtt\\\">MQTT / JSON</option><option value=\\\"http\\\">HTTP / JSON</option><option value=\\\"avtp\\\">IEEE 1722 AVTP (CAN payload handoff)</option><option value=\\\"canfd\\\">CAN FD / DBC</option><option value=\\\"kuksa\\\">Eclipse KUKSA (gRPC)</option><option value=\\\"ros2\\\">ROS 2</option><option value=\\\"custom\\\">Custom JSON</option></select><label>Topic / endpoint / binding identifier</label><input id=\\\"destination\\\" value=\\\"test/telemetry\\\"><label>ROS 2 message type (if applicable)</label><input id=\\\"messageType\\\" value=\\\"std_msgs/msg/String\\\"><label>Target message requirements</label><textarea id=\\\"targetReq\\\" placeholder=\\\"Use snake_case fields, speed in m/s...\\\">Use snake_case fields. Convert speed to m/s.</textarea><button id=\\\"suggest\\\" class=\\\"secondary\\\">Suggest mappings</button></section>\\n<section class=\\\"panel\\\"><h2>3. Actions</h2><div class=\\\"row\\\"><button id=\\\"save\\\">Save configuration</button><button id=\\\"download\\\" class=\\\"secondary\\\">Export adapter</button></div><p class=\\\"hint\\\">Export produces a Node-RED flow with a deterministic VSS-to-target transformation function and output node.</p></section>\\n</aside><article>\\n<div class=\\\"flow\\\"><span>\\ud83d\\udcc4 Requirements</span><b>\\u2192</b><span>\\ud83c\\udf33 VSS intermediate</span><b>\\u2192</b><span>\\u2699\\ufe0f Adapter</span><b>\\u2192</b><span>\\ud83d\\udce1 Target</span></div>\\n<div class=\\\"tabs\\\"><button data-tab=\\\"explorer\\\" class=\\\"active\\\">VSS Explorer</button><button data-tab=\\\"mapping\\\">Mapping Editor</button><button data-tab=\\\"preview\\\">Message Preview</button></div>\\n<section id=\\\"explorer\\\" class=\\\"panel\\\"><h2>Extracted VSS model</h2><p class=\\\"hint\\\">Review candidate signals. AI-suggested paths are not assumed to be validated against an official VSS catalog.</p><div id=\\\"tree\\\" class=\\\"tree\\\"></div></section>\\n<section id=\\\"mapping\\\" class=\\\"panel hidden\\\"><h2>Source \\u2192 VSS \\u2192 target mapping</h2><div id=\\\"mappings\\\"></div><button id=\\\"addSignal\\\" class=\\\"secondary\\\">Add signal</button></section>\\n<section id=\\\"preview\\\" class=\\\"panel hidden\\\"><h2>Example output message</h2><label>Sample source values (JSON keyed by source field or VSS path)</label><textarea id=\\\"sample\\\"></textarea><div class=\\\"row\\\" style=\\\"margin-top:12px\\\"><button id=\\\"simulate\\\">Transform sample</button><button id=\\\"copy\\\" class=\\\"secondary\\\">Copy output</button></div><label>Target payload / binding preview</label><p class=\\\"hint\\\">AVTP, CAN FD, ROS 2 and KUKSA previews are logical binding objects, not wire frames. Connect the appropriate encoder or SDK.</p><pre id=\\\"result\\\">{}</pre></section>\\n<p class=\\\"status\\\" id=\\\"status\\\">Ready. Extract requirements or explore the starter VSS signals.</p>\\n<section class=\\\"panel\\\"><h2>Message definition and protocol code generator</h2><p class=\\\"muted\\\">Edit the target contract and mapped physical values. CAN FD supports one integer DBC message (little or big endian); AVTP exports a CAN payload handoff only. No live transmission from this panel.</p><label>Target protocol (synchronized with Target transport)</label><select id=\\\"cgKind\\\"><option value=\\\"canfd\\\">CAN FD / DBC</option><option value=\\\"avtp\\\">IEEE 1722 AVTP (CAN payload handoff)</option><option value=\\\"ros2\\\">ROS 2</option><option value=\\\"mqtt\\\">MQTT</option><option value=\\\"http\\\">HTTP</option></select><label>Target definition (DBC, ROS .msg or basic JSON schema)</label><input type=\\\"file\\\" id=\\\"cgFile\\\"><textarea id=\\\"cgDef\\\" rows=\\\"8\\\"></textarea><label>Mapped target values (JSON)</label><textarea id=\\\"cgValues\\\" rows=\\\"5\\\"></textarea><button id=\\\"cgUse\\\">Use current mapped values</button><label>Destination / topic</label><input id=\\\"cgDest\\\"><label>ROS message type</label><input id=\\\"cgType\\\" value=\\\"telemetry_msgs/msg/Telemetry\\\"><label>AVTP stream identifier (handoff metadata)</label><input id=\\\"cgStream\\\"><label>Optional source CAN FD payload (hex, same DBC)</label><input id=\\\"cgHex\\\" placeholder=\\\"D0 07 7D 00 00 00 00 00 00 00 00 00\\\"><button id=\\\"cgDecode\\\">Decode source payload</button><button id=\\\"cgApply\\\">Use decoded fields as source sample</button><label>Optional sample metadata (JSON; timestamp_ms, max_age_ms, quality)</label><textarea id=\\\"cgMeta\\\" rows=\\\"3\\\" placeholder=\\\"Leave empty to disable freshness check\\\"></textarea><button id=\\\"cgRun\\\">Generate and preview</button><pre id=\\\"cgResult\\\" style=\\\"white-space:pre-wrap;overflow-wrap:anywhere\\\"></pre><div id=\\\"cgDownloads\\\"></div></section></article></main>\\n<section class=\\\"panel\\\"><h2>VSS catalog (JSON)</h2><input type=\\\"file\\\" id=\\\"catalogFile\\\" accept=\\\".json\\\"><button id=\\\"loadCatalog\\\">Load catalog</button></section><script>\\nconst $=id=>document.getElementById(id);\\nlet signals=[{\\\"path\\\": \\\"Vehicle.Speed\\\", \\\"type\\\": \\\"float\\\", \\\"unit\\\": \\\"km/h\\\", \\\"target\\\": \\\"speed_mps\\\", \\\"enabled\\\": true, \\\"scale\\\": 0.2777777777777778, \\\"sourceField\\\": \\\"speed_raw\\\", \\\"sourceScale\\\": 0.01, \\\"example\\\": 7200}, {\\\"path\\\": \\\"Vehicle.Acceleration.Longitudinal\\\", \\\"type\\\": \\\"float\\\", \\\"unit\\\": \\\"m/s\\\\u00b2\\\", \\\"target\\\": \\\"acceleration_mps2\\\", \\\"enabled\\\": true, \\\"scale\\\": 1, \\\"sourceField\\\": \\\"acceleration_raw\\\", \\\"sourceScale\\\": 0.01, \\\"example\\\": 125}, {\\\"path\\\": \\\"Vehicle.Cabin.HVAC.AmbientAirTemperature\\\", \\\"type\\\": \\\"float\\\", \\\"unit\\\": \\\"\\\\u00b0C\\\", \\\"target\\\": \\\"temperature_c\\\", \\\"enabled\\\": true, \\\"scale\\\": 1, \\\"sourceField\\\": \\\"temperature_raw\\\", \\\"sourceScale\\\": 0.1, \\\"example\\\": 224}];\\nconst esc=s=>String(s??\\\"\\\").replace(/[&<>\\\"']/g,c=>({\\\"&\\\":\\\"&amp;\\\",\\\"<\\\":\\\"&lt;\\\",\\\">\\\":\\\"&gt;\\\",'\\\"':\\\"&quot;\\\",\\\"'\\\":\\\"&#39;\\\"}[c]));\\nfunction status(s){$('status').textContent=s}\\nfunction render(){\\n $('tree').innerHTML='<div class=\\\"node\\\">\\ud83d\\ude98 <strong>Vehicle</strong></div>'+signals.map((s,i)=>`<div class=\\\"node\\\" data-i=\\\"${i}\\\"><strong>${esc(s.path)}</strong><div class=\\\"meta\\\">${esc(s.type)} \\u00b7 ${esc(s.unit)} \\u00b7 ${s.confidence!=null&&Number.isFinite(Number(s.confidence))?'confidence '+Math.round(Number(s.confidence)*100)+'% \\u00b7 ':''}${s.source?'AI extracted':'starter example'}</div></div>`).join('');\\n $('mappings').innerHTML=signals.map((s,i)=>`<div class=\\\"mapping\\\"><label><input style=\\\"width:auto\\\" type=\\\"checkbox\\\" data-i=\\\"${i}\\\" data-k=\\\"enabled\\\" ${s.enabled?'checked':''}> <strong>${esc(s.path)}</strong></label><div class=\\\"maprow\\\"><div><label>VSS signal</label><input data-i=\\\"${i}\\\" data-k=\\\"path\\\" value=\\\"${esc(s.path)}\\\"></div><div class=\\\"arrow\\\">\\u2192</div><div><label>Target field</label><input data-i=\\\"${i}\\\" data-k=\\\"target\\\" value=\\\"${esc(s.target)}\\\"></div></div><div class=\\\"row\\\"><div><label>Source field (blank = VSS path)</label><input data-i=\\\"${i}\\\" data-k=\\\"sourceField\\\" value=\\\"${esc(s.sourceField||'')}\\\"></div><div><label>Source unit</label><input data-i=\\\"${i}\\\" data-k=\\\"unit\\\" value=\\\"${esc(s.unit)}\\\"></div><div><label>Scale multiplier</label><input type=\\\"number\\\" step=\\\"any\\\" data-i=\\\"${i}\\\" data-k=\\\"scale\\\" value=\\\"${esc(s.scale??1)}\\\"></div></div><div class=\\\"row\\\"><div><label>Source to VSS scale</label><input type=\\\"number\\\" step=\\\"any\\\" data-i=\\\"${i}\\\" data-k=\\\"sourceScale\\\" value=\\\"${esc(s.sourceScale??1)}\\\"></div><div><label>Source to VSS offset</label><input type=\\\"number\\\" step=\\\"any\\\" data-i=\\\"${i}\\\" data-k=\\\"sourceOffset\\\" value=\\\"${esc(s.sourceOffset??0)}\\\"></div><div><label>Target offset</label><input type=\\\"number\\\" step=\\\"any\\\" data-i=\\\"${i}\\\" data-k=\\\"offset\\\" value=\\\"${esc(s.offset??0)}\\\"></div></div></div>`).join('');\\n $('sample').value=JSON.stringify(Object.fromEntries(signals.map((s,i)=>[s.sourceField||s.path,s.example??[72,1.25,22.4][i]??0])),null,2);\\n simulate();\\n}\\n$('mappings').addEventListener('input',e=>{const i=Number(e.target.dataset.i),k=e.target.dataset.k;if(!k)return;signals[i][k]=k==='enabled'?e.target.checked:['scale','offset','sourceScale','sourceOffset'].includes(k)?(e.target.value.trim()===''?null:Number(e.target.value)):e.target.value});\\n$('mappings').addEventListener('change',e=>{if(e.target.dataset.k==='enabled')signals[Number(e.target.dataset.i)].enabled=e.target.checked});\\ndocument.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['explorer','mapping','preview'].forEach(t=>$(t).classList.toggle('hidden',t!==b.dataset.tab))});\\nasync function api(path,data){const r=await fetch('/vss-api-targets-v3/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json();if(!r.ok)throw Error(j.error||'Request failed');return j}\\nfunction config(){return {signals,platform:$('platform').value,messageType:$('messageType').value,protocol:$('protocol').value,destination:$('destination').value,targetRequirements:$('targetReq').value}}\\n$('extract').onclick=async()=>{const btn=$('extract');btn.disabled=true;status('Extracting candidate signals...');try{let image=null;const f=$('image').files[0];if(f){image=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(f)})}const j=await api('extract',{requirements:$('requirements').value,image});signals=j.signals.map(s=>({...s,enabled:true,scale:s.scale!=null&&Number.isFinite(Number(s.scale))?Number(s.scale):1,target:s.target||s.path.split('.').pop().replace(/([a-z])([A-Z])/g,'$1_$2').toLowerCase()}));render();status(`Extracted ${signals.length} candidate signals (${j.mode}). Review before deployment.`)}catch(e){status('Extraction failed: '+e.message)}finally{btn.disabled=false}};\\n$('suggest').onclick=async()=>{try{const j=await api('suggest',config());signals=j.signals;render();status('Suggested mappings applied. Review target fields and unit conversions.')}catch(e){status(e.message)}};\\nfunction finite(v,label){if(typeof v!=='number'||!Number.isFinite(v))throw Error('Expected finite number: '+label);return v;}\\nfunction validate(b){if(!['canfd','avtp','kuksa','ros2','mqtt','http','custom'].includes(b.protocol))throw Error('Unknown protocol');if(typeof b.destination!=='string'||!b.destination.trim())throw Error('Destination required');if(b.protocol==='http'&&!/^https?:\\\\/\\\\//.test(b.destination))throw Error('HTTP URL required');const m=(b.signals||[]).filter(s=>s.enabled!==false);if(!m.length)throw Error('No enabled mappings');const seen=new Set();for(const s of m){if(!s.path||!s.target)throw Error('Missing path or target');const k=b.protocol==='kuksa'?s.path:s.target;if(seen.has(k))throw Error('Duplicate target: '+k);seen.add(k);finite(s.scale??1,s.path+' scale');if(s.scale===null)throw Error('Missing scale');finite(s.offset??0,s.path+' offset');finite(s.sourceScale??1,s.path+' source scale');finite(s.sourceOffset??0,s.path+' source offset');}return m;}\\nfunction transform(src,b){const m=validate(b),vss=Object.create(null),dst=Object.create(null);if(!src||typeof src!=='object'||Array.isArray(src))throw Error('Source must be a JSON object');for(const s of m){const key=s.sourceField||s.path;if(!Object.prototype.hasOwnProperty.call(src,key))throw Error('Missing source field: '+key);let v=src[key];if(typeof v==='number'){v=finite(v*(s.sourceScale??1)+(s.sourceOffset??0),key);vss[s.path]=v;v=finite(v*(s.scale??1)+(s.offset??0),s.path);v=Number(v.toFixed(9));}else{if(typeof v!=='boolean'&&typeof v!=='string'||typeof v==='string'&&/^(nan|[+-]?infinity)$/i.test(v.trim()))throw Error('Invalid value: '+key);if((s.scale??1)!==1||(s.offset??0)!==0||(s.sourceScale??1)!==1||(s.sourceOffset??0)!==0)throw Error('Numeric conversion on non-number: '+key);vss[s.path]=v;}dst[s.target]=v;}\\nlet payload=dst;switch(b.protocol){case 'ros2':payload={topic:b.destination,messageType:b.messageType||'std_msgs/msg/String',message:b.messageType&&b.messageType!=='std_msgs/msg/String'?dst:{data:JSON.stringify(dst)},integrationRequired:true};break;case 'canfd':payload={frameId:b.destination,isFd:true,signals:dst,encodingRequired:true};break;case 'avtp':payload={streamBinding:b.destination,signals:dst,encodingRequired:true};break;case 'kuksa':payload={endpoint:b.destination,updates:Object.entries(vss).map(([path,value])=>({path,value})),integrationRequired:true};break;}return {vss,payload};}\\nfunction simulate(){try{const result=transform(JSON.parse($('sample').value||'{}'),config());$('result').textContent=JSON.stringify(result,null,2);return result}catch(e){$('result').textContent='Validation error: '+e.message;return null}}\\nconst profiles={\\\"canfd\\\": [\\\"Zonal controller\\\", \\\"0x322\\\"], \\\"avtp\\\": [\\\"Central processing server\\\", \\\"vehicle/telemetry\\\"], \\\"kuksa\\\": [\\\"Central processing server\\\", \\\"localhost:55555\\\"], \\\"ros2\\\": [\\\"Digital twin simulator\\\", \\\"/vehicle/telemetry\\\"], \\\"mqtt\\\": [\\\"Testbench\\\", \\\"test/telemetry\\\"], \\\"http\\\": [\\\"Testbench\\\", \\\"http://localhost:8080/telemetry\\\"], \\\"custom\\\": [\\\"Custom application\\\", \\\"vehicle/telemetry\\\"]};\\nfunction chooseProtocol(){const p=profiles[$('protocol').value];$('platform').value=p[0];$('destination').value=p[1];for(const s of signals){if(s.path==='Vehicle.Speed'){s.scale=['ros2','mqtt','http','avtp','canfd'].includes($('protocol').value)?1/3.6:1;s.target=s.scale===1?'speed_kmh':'speed_mps';}}render();}\\n$('protocol').onchange=()=>{chooseProtocol();syncCodeTarget();};$('platform').onchange=()=>{const k=Object.keys(profiles).find(k=>profiles[k][0]===$('platform').value);if(k){$('protocol').value=k;chooseProtocol();syncCodeTarget()}};$('destination').oninput=simulate;$('messageType').oninput=simulate;\\n$('addSignal').onclick=()=>{signals.push({path:'Vehicle.CustomSignal',target:'custom_signal',enabled:true,scale:1,type:'float',unit:''});render()};\\n$('simulate').onclick=simulate;$('copy').onclick=async()=>{await navigator.clipboard.writeText($('result').textContent);status('Payload copied')};\\n$('save').onclick=async()=>{try{await api('save',config());status('Configuration saved in Node-RED memory (reset on restart).')}catch(e){status(e.message)}};\\n$('download').onclick=async()=>{try{const j=await api('generate',config());const blob=new Blob([JSON.stringify(j.flow,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vss-gateway-adapter.json';a.click();URL.revokeObjectURL(a.href);status('Adapter flow exported. Import it into Node-RED.') }catch(e){status(e.message)}};\\n$('loadCatalog').onclick=async()=>{try{const f=$('catalogFile').files[0];if(!f)throw Error('Select a catalog');const j=await api('catalog',{name:f.name,catalog:JSON.parse(await f.text())});status('Catalog loaded: '+j.count+' leaves')}catch(e){status(e.message)}};render();\\n\\nconst cgDBC=`VERSION \\\"Synthetic\\\"\\n\\nNS_ :\\n\\nBS_:\\n\\nBU_: ECU\\n\\nBO_ 802 VehicleTelemetry: 12 ECU\\n SG_ speed_mps : 0|16@1+ (0.01,0) [0|100] \\\"m/s\\\" ECU\\n SG_ acceleration_mps2 : 16|16@1- (0.01,0) [-20|20] \\\"m/s2\\\" ECU`;\\nfunction cgPreset(){let k=$('cgKind').value;$('cgDef').value=['canfd','avtp'].includes(k)?cgDBC:k==='ros2'?'float64 speed_mps\\\\nfloat64 acceleration_mps2':JSON.stringify({type:'object',properties:{speed_mps:{type:'number'},acceleration_mps2:{type:'number'}},required:['speed_mps','acceleration_mps2'],additionalProperties:false},null,2);$('cgValues').value=JSON.stringify({speed_mps:20,acceleration_mps2:1.25},null,2);$('cgDest').value=k==='http'?'http://localhost:8080/telemetry':'/vehicle/telemetry';}\\nfunction syncCodeTarget(){const k=$('protocol').value;const supported=['canfd','avtp','ros2','mqtt','http'].includes(k);$('cgKind').disabled=!supported;$('cgRun').disabled=!supported;if(!supported){$('cgResult').textContent='No protocol code generator for this target.';return;}if($('cgKind').value!==k){$('cgKind').value=k;cgPreset();}$('cgResult').textContent='';$('cgDownloads').replaceChildren();} $('cgKind').onchange=()=>{$('protocol').value=$('cgKind').value;chooseProtocol();cgPreset();syncCodeTarget();};cgPreset();syncCodeTarget();$('cgFile').onchange=async()=>{$('cgDef').value=await $('cgFile').files[0].text()};$('cgUse').onclick=()=>{try{const r=simulate();if(!r)throw Error('Mapping preview failed');$('cgValues').value=JSON.stringify(r.payload.signals||r.payload.message||r.payload,null,2)}catch(e){$('cgResult').textContent=e.message}};\\n$('cgRun').onclick=async()=>{const out=$('cgDownloads');out.replaceChildren();try{const r=await api('protocol',{protocol:$('cgKind').value,definition:$('cgDef').value,values:JSON.parse($('cgValues').value),destination:$('cgDest').value,messageType:$('cgType').value,stream:$('cgStream').value,...($('cgMeta').value.trim()?{metadata:JSON.parse($('cgMeta').value)}:{})});$('cgResult').textContent=JSON.stringify(r.preview,null,2)+'\\\\n\\\\n'+r.files['adapter.py'];for(const [name,content] of Object.entries(r.files)){const b=document.createElement('button');b.textContent='Download '+name;b.onclick=()=>{const u=URL.createObjectURL(new Blob([content],{type:'text/plain'}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};out.append(b)}}catch(e){$('cgResult').textContent=e.message}};\\nlet decodedSource=null;\\n$('cgDecode').onclick=async()=>{decodedSource=null;try{const r=await api('protocol',{protocol:'canfd',definition:$('cgDef').value,sourceHex:$('cgHex').value});decodedSource=r.preview.decoded;$('cgResult').textContent=JSON.stringify(r.preview,null,2)}catch(e){$('cgResult').textContent=e.message}};\\n$('cgApply').onclick=()=>{if(!decodedSource){$('cgResult').textContent='Decode a source payload first';return;}$('sample').value=JSON.stringify(decodedSource,null,2);simulate();status('Decoded physical values loaded; configure source field names and scaling (do not apply DBC scaling twice).')};\\n$('pickCan').onclick=()=>{$('protocol').value='canfd';chooseProtocol();syncCodeTarget();};$('pickAvtp').onclick=()=>{$('protocol').value='avtp';chooseProtocol();syncCodeTarget();};\\n</script></body></html>\";return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "a37c1e5be9ed4a16",
+    "type": "http response",
+    "z": "f5f3042577414fdb",
+    "name": "Respond /vss-gateway",
+    "x": 1000,
+    "y": 80,
+    "wires": [],
+    "statusCode": "",
+    "headers": {}
+  },
+  {
+    "id": "84b9e2657156425a",
+    "type": "http in",
+    "z": "f5f3042577414fdb",
+    "name": "POST /vss-api/extract",
+    "x": 130,
+    "y": 180,
+    "wires": [
+      [
+        "6c99f44ede474a8f"
+      ]
+    ],
+    "url": "/vss-api-targets-v3/extract",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "6c99f44ede474a8f",
+    "type": "function",
+    "z": "f5f3042577414fdb",
+    "name": "Prepare AI request",
+    "x": 400,
+    "y": 180,
+    "wires": [
+      [
+        "74e86227039246c5"
+      ],
+      [
+        "e4a842bf434d4131"
+      ],
+      [
+        "94d68f076f73490c"
+      ]
+    ],
+    "func": "const b=msg.payload||{}, t=String(b.requirements||'');\nconst get=k=>String(env.get(k)??'').trim();\nconst fail=(error,status=400)=>{msg.statusCode=status;msg.payload={error};return [null,msg,null]};\nconst key=get('OPENAI_API_KEY'), base=get('OPENAI_BASE_URL'), legacy=get('OPENAI_API_URL');\nconst mode=get('OPENAI_MODE')||((base||legacy||key)?'online':'offline');\nconst cat=flow.get('catalog')||[];const tokens=s=>new Set(s.replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase().match(/[a-z0-9]+/g)||[]);const q=tokens(t);const ranked=cat.map(c=>({c,score:[...tokens(c.path+' '+c.description)].filter(x=>q.has(x)).length})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,30).map(x=>x.c);\nif(mode==='offline') {if(b.image)return fail('Image extraction requires an inference endpoint');if(cat.length){msg.payload={mode:'catalog-lexical',signals:ranked};return [null,msg,null]}msg.requirements=t;return [null,null,msg]}\nif(mode!=='online')return fail('OPENAI_MODE must be online or offline',500);\nconst url=(base?base.replace(/\\/+$/,'')+'/chat/completions':legacy||'https://api.openai.com/v1/chat/completions');\nif(!/^https?:\\/\\/[^\\s]+$/.test(url))return fail('Invalid inference endpoint',500);\nif(/^https:\\/\\/api\\.openai\\.com(?:\\/|$)/i.test(url)&&!key)return fail('OPENAI_API_KEY required for OpenAI cloud',500);\nconst model=get('OPENAI_MODEL');if(!model)return fail('Set OPENAI_MODEL to the served model identifier',500);\nconst prompt='Requirements: '+t+'\\nCatalog candidates: '+JSON.stringify(ranked)+'\\n'+(cat.length?'Use only retrieved catalog paths; omit unresolved signals.':'Return candidate VSS paths.');\nlet content=prompt;\nif(b.image){if(/^(0|false|no)$/i.test(get('OPENAI_VISION_ENABLED')))return fail('Vision disabled for this endpoint');if(typeof b.image!=='string'||!/^data:image\\/(png|jpeg|webp);base64,/.test(b.image))return fail('Unsupported image data');content=[{type:'text',text:prompt},{type:'image_url',image_url:{url:b.image}}]}\nmsg.url=url;msg.method='POST';msg.headers={'Content-Type':'application/json'};if(key)msg.headers.Authorization='Bearer '+key;\nmsg.payload={model,messages:[{role:'system',content:'Extract automotive signal requirements. Return only a JSON object with signals array; each item has path, type, unit, target, confidence.'},{role:'user',content}]};\nif(get('OPENAI_JSON_MODE')==='true')msg.payload.response_format={type:'json_object'};\nfor(const [name,field,min,max,integer] of [['OPENAI_TEMPERATURE','temperature',0,2,false],['OPENAI_MAX_TOKENS','max_tokens',1,1000000,true],['OPENAI_MAX_COMPLETION_TOKENS','max_completion_tokens',1,1000000,true]]){const raw=get(name);if(!raw)continue;const v=Number(raw);if(!Number.isFinite(v)||v<min||v>max||(integer&&!Number.isInteger(v)))return fail('Invalid '+name,500);msg.payload[field]=v;}\nif(msg.payload.max_tokens&&msg.payload.max_completion_tokens)return fail('Set only one token limit parameter',500);\nconst timeout=Number(get('OPENAI_TIMEOUT_MS')||120000);if(!Number.isSafeInteger(timeout)||timeout<1)return fail('Invalid OPENAI_TIMEOUT_MS',500);msg.requestTimeout=timeout;\nreturn [msg,null,null];",
+    "outputs": 3,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "74e86227039246c5",
+    "type": "http request",
+    "z": "f5f3042577414fdb",
+    "name": "LLM/VLM request",
+    "x": 660,
+    "y": 140,
+    "wires": [
+      [
+        "0e54e51a87674a3f"
+      ]
+    ],
+    "method": "use",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": true,
+    "headers": []
+  },
+  {
+    "id": "0e54e51a87674a3f",
+    "type": "function",
+    "z": "f5f3042577414fdb",
+    "name": "Parse AI signals",
+    "x": 840,
+    "y": 140,
+    "wires": [
+      [
+        "e4a842bf434d4131"
+      ]
+    ],
+    "func": "try{if(msg.statusCode>=400)throw Error('Inference HTTP '+msg.statusCode);let raw=msg.payload?.choices?.[0]?.message?.content;if(typeof raw!=='string'||!raw.trim())throw Error('Empty model response');raw=raw.trim().replace(/^```(?:json)?\\s*/i,'').replace(/\\s*```$/,'');const data=JSON.parse(raw);if(!Array.isArray(data.signals))throw Error('Expected signals array');const cat=flow.get('catalog')||[];const map=new Map(cat.map(c=>[c.path,c]));msg.payload={mode:cat.length?'catalog-rag':'llm',signals:data.signals.filter(s=>s&&typeof s.path==='string'&&(!cat.length||map.has(s.path))).map(s=>({...s,...(map.get(s.path)||{}),confidence:s.confidence!=null&&Number.isFinite(Number(s.confidence))?Math.max(0,Math.min(1,Number(s.confidence))):null,source:'llm'}))};msg.statusCode=200}catch(e){msg.statusCode=502;msg.payload={error:String(e.message)}}delete msg.headers;return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "94d68f076f73490c",
+    "type": "function",
+    "z": "f5f3042577414fdb",
+    "name": "Offline keyword extraction",
+    "x": 670,
+    "y": 240,
+    "wires": [
+      [
+        "e4a842bf434d4131"
+      ]
+    ],
+    "func": "const t=String(msg.requirements||'').toLowerCase();const c=[[/speed|velocity|km\\/h/,'Vehicle.Speed','km/h','vehicle_speed'],[/battery|charge|soc/,'Vehicle.Powertrain.TractionBattery.StateOfCharge.Current','%','battery_soc'],[/cabin|temperature|hvac/,'Vehicle.Cabin.HVAC.AmbientAirTemperature','\u00b0C','cabin_temperature'],[/odometer|mileage/,'Vehicle.TraveledDistance','km','distance']];msg.payload={mode:'offline-keyword-demo',signals:c.filter(x=>x[0].test(t)).map(x=>({path:x[1],unit:x[2],target:x[3],type:'float',confidence:0.5,source:'heuristic'}))};return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "e4a842bf434d4131",
+    "type": "http response",
+    "z": "f5f3042577414fdb",
+    "name": "Extract response",
+    "x": 1060,
+    "y": 180,
+    "wires": [],
+    "statusCode": "",
+    "headers": {}
+  },
+  {
+    "id": "d5934d57ec1d48da",
+    "type": "http in",
+    "z": "f5f3042577414fdb",
+    "name": "POST /vss-api/suggest",
+    "x": 130,
+    "y": 330,
+    "wires": [
+      [
+        "a8489721e8bb4dc3"
+      ]
+    ],
+    "url": "/vss-api-targets-v3/suggest",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "a8489721e8bb4dc3",
+    "type": "function",
+    "z": "f5f3042577414fdb",
+    "name": "/vss-api/suggest handler",
+    "x": 490,
+    "y": 330,
+    "wires": [
+      [
+        "4ddf6337227d4b03"
+      ]
+    ],
+    "func": "const b=msg.payload||{};const req=String(b.targetRequirements||'').toLowerCase();msg.payload={signals:(b.signals||[]).map(s=>({...s,scale:s.path==='Vehicle.Speed'?(b.protocol==='kuksa'?1:/m\\/s|meters per second/.test(req)?1/3.6:1):(s.scale??1)}))};return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "4ddf6337227d4b03",
+    "type": "http response",
+    "z": "f5f3042577414fdb",
+    "name": "Respond /vss-api/suggest",
+    "x": 1000,
+    "y": 330,
+    "wires": [],
+    "statusCode": "",
+    "headers": {}
+  },
+  {
+    "id": "4e16a93df58643d1",
+    "type": "http in",
+    "z": "f5f3042577414fdb",
+    "name": "POST /vss-api/save",
+    "x": 130,
+    "y": 410,
+    "wires": [
+      [
+        "5a63e469b7dd4db2"
+      ]
+    ],
+    "url": "/vss-api-targets-v3/save",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "5a63e469b7dd4db2",
+    "type": "function",
+    "z": "f5f3042577414fdb",
+    "name": "/vss-api/save handler",
+    "x": 490,
+    "y": 410,
+    "wires": [
+      [
+        "89d5ff5a9781459a"
+      ]
+    ],
+    "func": "function finite(v,label){if(typeof v!=='number'||!Number.isFinite(v))throw Error('Expected finite number: '+label);return v;}\nfunction validate(b){if(!['canfd','avtp','kuksa','ros2','mqtt','http','custom'].includes(b.protocol))throw Error('Unknown protocol');if(typeof b.destination!=='string'||!b.destination.trim())throw Error('Destination required');if(b.protocol==='http'&&!/^https?:\\/\\//.test(b.destination))throw Error('HTTP URL required');const m=(b.signals||[]).filter(s=>s.enabled!==false);if(!m.length)throw Error('No enabled mappings');const seen=new Set();for(const s of m){if(!s.path||!s.target)throw Error('Missing path or target');const k=b.protocol==='kuksa'?s.path:s.target;if(seen.has(k))throw Error('Duplicate target: '+k);seen.add(k);finite(s.scale??1,s.path+' scale');if(s.scale===null)throw Error('Missing scale');finite(s.offset??0,s.path+' offset');finite(s.sourceScale??1,s.path+' source scale');finite(s.sourceOffset??0,s.path+' source offset');}return m;}\nfunction transform(src,b){const m=validate(b),vss=Object.create(null),dst=Object.create(null);if(!src||typeof src!=='object'||Array.isArray(src))throw Error('Source must be a JSON object');for(const s of m){const key=s.sourceField||s.path;if(!Object.prototype.hasOwnProperty.call(src,key))throw Error('Missing source field: '+key);let v=src[key];if(typeof v==='number'){v=finite(v*(s.sourceScale??1)+(s.sourceOffset??0),key);vss[s.path]=v;v=finite(v*(s.scale??1)+(s.offset??0),s.path);v=Number(v.toFixed(9));}else{if(typeof v!=='boolean'&&typeof v!=='string'||typeof v==='string'&&/^(nan|[+-]?infinity)$/i.test(v.trim()))throw Error('Invalid value: '+key);if((s.scale??1)!==1||(s.offset??0)!==0||(s.sourceScale??1)!==1||(s.sourceOffset??0)!==0)throw Error('Numeric conversion on non-number: '+key);vss[s.path]=v;}dst[s.target]=v;}\nlet payload=dst;switch(b.protocol){case 'ros2':payload={topic:b.destination,messageType:b.messageType||'std_msgs/msg/String',message:b.messageType&&b.messageType!=='std_msgs/msg/String'?dst:{data:JSON.stringify(dst)},integrationRequired:true};break;case 'canfd':payload={frameId:b.destination,isFd:true,signals:dst,encodingRequired:true};break;case 'avtp':payload={streamBinding:b.destination,signals:dst,encodingRequired:true};break;case 'kuksa':payload={endpoint:b.destination,updates:Object.entries(vss).map(([path,value])=>({path,value})),integrationRequired:true};break;}return {vss,payload};}\ntry{validate(msg.payload);flow.set('config',msg.payload);msg.payload={ok:true}}catch(e){msg.statusCode=400;msg.payload={error:e.message}}return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "89d5ff5a9781459a",
+    "type": "http response",
+    "z": "f5f3042577414fdb",
+    "name": "Respond /vss-api/save",
+    "x": 1000,
+    "y": 410,
+    "wires": [],
+    "statusCode": "",
+    "headers": {}
+  },
+  {
+    "id": "22ea8ada932b40b1",
+    "type": "http in",
+    "z": "f5f3042577414fdb",
+    "name": "POST /vss-api/generate",
+    "x": 130,
+    "y": 490,
+    "wires": [
+      [
+        "dd550328e6d64370"
+      ]
+    ],
+    "url": "/vss-api-targets-v3/generate",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "dd550328e6d64370",
+    "type": "function",
+    "z": "f5f3042577414fdb",
+    "name": "/vss-api/generate handler",
+    "x": 490,
+    "y": 490,
+    "wires": [
+      [
+        "588c4abaf6444586"
+      ]
+    ],
+    "func": "function finite(v,label){if(typeof v!=='number'||!Number.isFinite(v))throw Error('Expected finite number: '+label);return v;}\nfunction validate(b){if(!['canfd','avtp','kuksa','ros2','mqtt','http','custom'].includes(b.protocol))throw Error('Unknown protocol');if(typeof b.destination!=='string'||!b.destination.trim())throw Error('Destination required');if(b.protocol==='http'&&!/^https?:\\/\\//.test(b.destination))throw Error('HTTP URL required');const m=(b.signals||[]).filter(s=>s.enabled!==false);if(!m.length)throw Error('No enabled mappings');const seen=new Set();for(const s of m){if(!s.path||!s.target)throw Error('Missing path or target');const k=b.protocol==='kuksa'?s.path:s.target;if(seen.has(k))throw Error('Duplicate target: '+k);seen.add(k);finite(s.scale??1,s.path+' scale');if(s.scale===null)throw Error('Missing scale');finite(s.offset??0,s.path+' offset');finite(s.sourceScale??1,s.path+' source scale');finite(s.sourceOffset??0,s.path+' source offset');}return m;}\nfunction transform(src,b){const m=validate(b),vss=Object.create(null),dst=Object.create(null);if(!src||typeof src!=='object'||Array.isArray(src))throw Error('Source must be a JSON object');for(const s of m){const key=s.sourceField||s.path;if(!Object.prototype.hasOwnProperty.call(src,key))throw Error('Missing source field: '+key);let v=src[key];if(typeof v==='number'){v=finite(v*(s.sourceScale??1)+(s.sourceOffset??0),key);vss[s.path]=v;v=finite(v*(s.scale??1)+(s.offset??0),s.path);v=Number(v.toFixed(9));}else{if(typeof v!=='boolean'&&typeof v!=='string'||typeof v==='string'&&/^(nan|[+-]?infinity)$/i.test(v.trim()))throw Error('Invalid value: '+key);if((s.scale??1)!==1||(s.offset??0)!==0||(s.sourceScale??1)!==1||(s.sourceOffset??0)!==0)throw Error('Numeric conversion on non-number: '+key);vss[s.path]=v;}dst[s.target]=v;}\nlet payload=dst;switch(b.protocol){case 'ros2':payload={topic:b.destination,messageType:b.messageType||'std_msgs/msg/String',message:b.messageType&&b.messageType!=='std_msgs/msg/String'?dst:{data:JSON.stringify(dst)},integrationRequired:true};break;case 'canfd':payload={frameId:b.destination,isFd:true,signals:dst,encodingRequired:true};break;case 'avtp':payload={streamBinding:b.destination,signals:dst,encodingRequired:true};break;case 'kuksa':payload={endpoint:b.destination,updates:Object.entries(vss).map(([path,value])=>({path,value})),integrationRequired:true};break;}return {vss,payload};}\nconst b=msg.payload||{};let m;try{m=validate(b);const cat=flow.get('catalog')||[];if(cat.length&&m.some(s=>!cat.some(c=>c.path===s.path)))throw Error('Unknown VSS catalog path');}catch(e){msg.statusCode=400;msg.payload={error:e.message};return msg;}const id=()=>Math.random().toString(16).slice(2,14);const tab=id(),inj=id(),tr=id(),out=id(),dbg=id();const code=\"function finite(v,label){if(typeof v!=='number'||!Number.isFinite(v))throw Error('Expected finite number: '+label);return v;}\\nfunction validate(b){if(!['canfd','avtp','kuksa','ros2','mqtt','http','custom'].includes(b.protocol))throw Error('Unknown protocol');if(typeof b.destination!=='string'||!b.destination.trim())throw Error('Destination required');if(b.protocol==='http'&&!/^https?:\\\\/\\\\//.test(b.destination))throw Error('HTTP URL required');const m=(b.signals||[]).filter(s=>s.enabled!==false);if(!m.length)throw Error('No enabled mappings');const seen=new Set();for(const s of m){if(!s.path||!s.target)throw Error('Missing path or target');const k=b.protocol==='kuksa'?s.path:s.target;if(seen.has(k))throw Error('Duplicate target: '+k);seen.add(k);finite(s.scale??1,s.path+' scale');if(s.scale===null)throw Error('Missing scale');finite(s.offset??0,s.path+' offset');finite(s.sourceScale??1,s.path+' source scale');finite(s.sourceOffset??0,s.path+' source offset');}return m;}\\nfunction transform(src,b){const m=validate(b),vss=Object.create(null),dst=Object.create(null);if(!src||typeof src!=='object'||Array.isArray(src))throw Error('Source must be a JSON object');for(const s of m){const key=s.sourceField||s.path;if(!Object.prototype.hasOwnProperty.call(src,key))throw Error('Missing source field: '+key);let v=src[key];if(typeof v==='number'){v=finite(v*(s.sourceScale??1)+(s.sourceOffset??0),key);vss[s.path]=v;v=finite(v*(s.scale??1)+(s.offset??0),s.path);v=Number(v.toFixed(9));}else{if(typeof v!=='boolean'&&typeof v!=='string'||typeof v==='string'&&/^(nan|[+-]?infinity)$/i.test(v.trim()))throw Error('Invalid value: '+key);if((s.scale??1)!==1||(s.offset??0)!==0||(s.sourceScale??1)!==1||(s.sourceOffset??0)!==0)throw Error('Numeric conversion on non-number: '+key);vss[s.path]=v;}dst[s.target]=v;}\\nlet payload=dst;switch(b.protocol){case 'ros2':payload={topic:b.destination,messageType:b.messageType||'std_msgs/msg/String',message:b.messageType&&b.messageType!=='std_msgs/msg/String'?dst:{data:JSON.stringify(dst)},integrationRequired:true};break;case 'canfd':payload={frameId:b.destination,isFd:true,signals:dst,encodingRequired:true};break;case 'avtp':payload={streamBinding:b.destination,signals:dst,encodingRequired:true};break;case 'kuksa':payload={endpoint:b.destination,updates:Object.entries(vss).map(([path,value])=>({path,value})),integrationRequired:true};break;}return {vss,payload};}\\n\"+'const config='+JSON.stringify({...b,signals:m})+';try{const result=transform(msg.payload,config);msg.vss=result.vss;msg.payload=result.payload;return msg;}catch(e){node.error(e.message,msg);return null;}';const nodes=[{id:tab,type:'tab',label:'Generated VSS Adapter',disabled:false,info:'Validate mappings before vehicle use'},{id:inj,type:'inject',z:tab,name:'Sample VSS values',props:[{p:'payload'}],repeat:'',crontab:'',once:false,onceDelay:0.1,topic:'',payload:JSON.stringify(Object.fromEntries(m.map(s=>[s.sourceField||s.path,s.example??0]))),payloadType:'json',x:140,y:100,wires:[[tr]]},{id:tr,type:'function',z:tab,name:'VSS to target',func:code,outputs:1,noerr:0,initialize:'',finalize:'',libs:[],x:350,y:100,wires:[[dbg,out]]},{id:dbg,type:'debug',z:tab,name:'Inspect payload',active:true,tosidebar:true,console:false,tostatus:false,complete:'payload',targetType:'msg',x:600,y:160,wires:[]}];if(b.protocol==='mqtt'){const broker=id(),enc=id();nodes[2].wires=[[dbg,enc]];nodes.push({id:broker,type:'mqtt-broker',name:'Configure MQTT broker',broker:'localhost',port:'1883',clientid:'',autoConnect:true,usetls:false,protocolVersion:'4',keepalive:'60',cleansession:true,autoUnsubscribe:true});nodes.push({id:enc,type:'json',z:tab,name:'JSON encode',property:'payload',action:'str',pretty:false,x:550,y:100,wires:[[out]]});nodes.push({id:out,type:'mqtt out',z:tab,name:'MQTT target',topic:String(b.destination||'vehicle/telemetry'),qos:'',retain:'',broker:broker,x:760,y:100,wires:[]})}else if(b.protocol==='http'){nodes.push({id:out,type:'http request',z:tab,name:'Target HTTP POST',method:'POST',ret:'obj',url:/^https?:\\/\\//.test(b.destination||'')?b.destination:'http://localhost:8080/telemetry',tls:'',persist:false,proxy:'',insecureHTTPParser:false,authType:'',senderr:false,headers:[],x:650,y:100,wires:[[]]})}else{nodes.push({id:out,type:'debug',z:tab,name:({avtp:'Attach IEEE 1722 AVTP encoder',canfd:'Attach CAN FD DBC encoder',kuksa:'Attach Eclipse KUKSA gRPC client',ros2:'Attach ROS 2 publisher'}[b.protocol]||'Attach custom transport'),active:true,tosidebar:true,console:false,tostatus:false,complete:'payload',targetType:'msg',x:650,y:100,wires:[]})}msg.payload={flow:nodes};return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "588c4abaf6444586",
+    "type": "http response",
+    "z": "f5f3042577414fdb",
+    "name": "Respond /vss-api/generate",
+    "x": 1000,
+    "y": 490,
+    "wires": [],
+    "statusCode": "",
+    "headers": {}
+  },
+  {
+    "z": "f5f3042577414fdb",
+    "id": "0594bf21261a4b96",
+    "type": "http in",
+    "name": "POST catalog",
+    "url": "/vss-api-targets-v3/catalog",
+    "method": "post",
+    "x": 150,
+    "y": 540,
+    "wires": [
+      [
+        "fbb52cdae2d44e4f"
+      ]
+    ]
+  },
+  {
+    "z": "f5f3042577414fdb",
+    "id": "fbb52cdae2d44e4f",
+    "type": "function",
+    "name": "Flatten VSS catalog",
+    "outputs": 1,
+    "x": 400,
+    "y": 540,
+    "wires": [
+      [
+        "63b5e3ba2fd14caf"
+      ]
+    ],
+    "func": "try{const b=msg.payload||{}, rows=[];function walk(o,p){if(!o||typeof o!==\"object\")return;if(o.type&&o.type!==\"branch\"&&p)rows.push({path:o.path||p,type:o.datatype||o.type,unit:o.unit||\"\",description:o.description||\"\"});if(o.children)for(const [k,v] of Object.entries(o.children))walk(v,p?p+\".\"+k:k);else if(!o.type)for(const [k,v] of Object.entries(o))walk(v,p?p+\".\"+k:k)}walk(b.catalog,\"\");if(!rows.length)throw Error(\"No catalog leaves found\");flow.set(\"catalog\",rows);msg.payload={count:rows.length}}catch(e){msg.statusCode=400;msg.payload={error:e.message}}return msg;"
+  },
+  {
+    "z": "f5f3042577414fdb",
+    "id": "63b5e3ba2fd14caf",
+    "type": "http response",
+    "name": "Catalog response",
+    "x": 650,
+    "y": 540,
+    "wires": []
+  },
+  {
+    "id": "1f1883ae0e7d4ad1",
+    "type": "catch",
+    "z": "f5f3042577414fdb",
+    "name": "Inference transport errors",
+    "scope": [
+      "74e86227039246c5"
+    ],
+    "uncaught": false,
+    "x": 660,
+    "y": 300,
+    "wires": [
+      [
+        "f6cf879c10a2431a"
+      ]
+    ]
+  },
+  {
+    "id": "f6cf879c10a2431a",
+    "type": "function",
+    "z": "f5f3042577414fdb",
+    "name": "Safe inference error",
+    "func": "delete msg.headers;msg.statusCode=502;msg.payload={error:'Inference endpoint unreachable or timed out'};return msg;",
+    "outputs": 1,
+    "x": 870,
+    "y": 300,
+    "wires": [
+      [
+        "e4a842bf434d4131"
+      ]
+    ]
+  },
+  {
+    "id": "84eede2f73d34102",
+    "type": "http in",
+    "z": "f5f3042577414fdb",
+    "name": "POST protocol generator",
+    "url": "/vss-api-targets-v3/protocol",
+    "method": "post",
+    "x": 180,
+    "y": 780,
+    "wires": [
+      [
+        "fac71e8921e9469c"
+      ]
+    ]
+  },
+  {
+    "id": "fac71e8921e9469c",
+    "type": "function",
+    "z": "f5f3042577414fdb",
+    "name": "Validate and generate protocol code",
+    "func": "function generate(p){\n const kind=p.protocol, def=String(p.definition||''), values=p.values|| (p.sourceHex!==undefined?{}:null);\n const meta=p.metadata; if(meta!==undefined){if(!meta||typeof meta!=='object'||!Number.isFinite(meta.timestamp_ms)||!Number.isFinite(meta.max_age_ms)||meta.max_age_ms<0||meta.quality!=='valid')throw Error('Invalid timestamp, freshness limit or quality');const age=Date.now()-meta.timestamp_ms;if(age<0||age>meta.max_age_ms)throw Error('Future or stale sample');}\n if(!values||typeof values!=='object'||Array.isArray(values))throw Error('Provide mapped target values as a JSON object');\n const finite=v=>typeof v==='number'&&Number.isFinite(v);\n const py=x=>JSON.stringify(JSON.stringify(x));\n let code='',preview={},files={};\n if(kind==='canfd'||kind==='avtp'){\n  if (/^\\s*(SIG_VALTYPE_|SG_MUL_VAL_)\\s/m.test(def))throw Error(\"Unsupported DBC signal extension\");\n  const lines=def.split(/\\r?\\n/), heads=lines.filter(l=>/^\\s*BO_\\s/.test(l));\n  if(heads.length!==1)throw Error('Demo supports exactly one DBC message');\n  const h=heads[0].match(/^\\s*BO_\\s+(\\d+)\\s+(\\w+)\\s*:\\s*(\\d+)\\s+\\w+\\s*$/);if(!h)throw Error('Invalid BO_ definition');\n  const id=Number(h[1]),len=Number(h[3]);if(id>2047||![8,12,16,20,24,32,48,64].includes(len))throw Error('Use standard CAN ID and valid CAN FD length');\n  let bits=0n,used=0n;const fields=[],decoded=Object.create(null);\n  const decoding=p.sourceHex!==undefined;\n  if(decoding){const hex=String(p.sourceHex).replace(/\\s/g,'');if(!/^[0-9a-f]+$/i.test(hex)||hex.length!==len*2)throw Error('Source hex length or format invalid');for(let i=0;i<len;i++)bits|=BigInt(parseInt(hex.slice(i*2,i*2+2),16))<<BigInt(i*8);}\n  for(const l of lines.filter(l=>/^\\s*SG_\\s/.test(l))){const m=l.match(/^\\s*SG_\\s+(\\w+)\\s*:\\s*(\\d+)\\|(\\d+)@([01])([+-])\\s*\\(([^,]+),([^)]*)\\)\\s*\\[([^|]+)\\|([^\\]]+)\\]\\s*\"([^\"]*)\"\\s+.+$/);if(!m)throw Error('Only non-multiplexed integer signals supported');\n   const [,name,startS,widthS,endian,sign,fS,oS,minS,maxS]=m;const [start,width,f,o,min,max]=[startS,widthS,fS,oS,minS,maxS].map(Number);if(![f,o,min,max].every(finite)||f===0||min>max||width<1||width>32)throw Error('Invalid field: '+name);\n   if(fields.includes(name))throw Error('Duplicate signal');fields.push(name);let positions=[],pos=start;for(let j=0;j<width;j++){if(pos<0||pos>=len*8)throw Error('Signal outside frame');positions.push(pos);pos=endian==='1'?pos+1:pos%8===0?pos+15:pos-1;}if(endian==='0')positions.reverse();let mask=0n,rawBits=0n;positions.forEach((q,j)=>{const bit=1n<<BigInt(q);mask|=bit;if(bits&bit)rawBits|=1n<<BigInt(j);});if(used&mask)throw Error('Overlapping signals');used|=mask;\n   if(decoding){const r=Number(sign==='-'?BigInt.asIntN(width,rawBits):rawBits);const v=Number((r*f+o).toPrecision(15));if(v<min||v>max)throw Error('Decoded value outside range: '+name);decoded[name]=v;continue;}\n   const v=values[name];if(!finite(v)||v<min||v>max)throw Error('Invalid field or value: '+name);const raw=(v-o)/f,r=Math.round(raw);if(Math.abs(raw-r)>1e-7||r<(sign==='-'?-(2**(width-1)):0)||r>(sign==='-'?2**(width-1)-1:2**width-1))throw Error('Unrepresentable value: '+name);const u=BigInt.asUintN(width,BigInt(r));positions.forEach((q,j)=>{if(u&(1n<<BigInt(j)))bits|=1n<<BigInt(q);});\n  }if(!fields.length||(!decoding&&Object.keys(values).some(k=>!fields.includes(k))))throw Error('Values must match DBC signal names exactly');\n  const bytes=Array.from({length:len},(_,i)=>Number((bits>>BigInt(i*8))&255n));preview={frame_id:id,is_fd:true,length:len,hex:bytes.map(b=>b.toString(16).padStart(2,'0').toUpperCase()).join(' ')};\n  if(decoding)return {preview:{...preview,decoded},files:{'telemetry.dbc':def}};\n  files['telemetry.dbc']=def;code=`import json, os, sys\\nimport can, cantools\\nfrom pathlib import Path\\ndb = cantools.database.load_file(str(Path(__file__).with_name('telemetry.dbc')))\\nmessage = db.get_message_by_name(${JSON.stringify(h[2])})\\nvalues = json.loads(${py(values)})\\ndata = message.encode(values, strict=True)\\nassert data.hex() == ${JSON.stringify(bytes.map(b=>b.toString(16).padStart(2,'0')).join(''))}\\nprint(data.hex(' '))\\nif '--send' in sys.argv:\\n    with can.Bus(interface='socketcan', channel=os.getenv('CAN_CHANNEL','vcan0'), fd=True) as bus:\\n        bus.send(can.Message(arbitration_id=message.frame_id, data=data, is_fd=True, is_extended_id=False))\\n`;\n  if(kind==='avtp'){preview.status='CAN FD payload only; AVTP serialization external';code=code.split(\"if '--send'\")[0];files['avtp-handoff.json']=JSON.stringify({ ...preview,stream:p.stream||'',destination:p.destination||'',integration:'Supply to an independently configured Open1722 ACF CAN adapter; not an AVTP PDU'},null,2);}\n }else if(kind==='ros2'){\n  const type=String(p.messageType||'');if(!/^\\w+\\/msg\\/\\w+$/.test(type))throw Error('Use package/msg/Type');const [pkg,,cls]=type.split('/');const fields=def.trim().split(/\\r?\\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(float32|float64|int32|uint32|bool|string) ([a-z][a-z0-9_]*)$/);if(!m)throw Error('Unsupported ROS field: '+l);return m.slice(1)});if(!fields.length||new Set(fields.map(f=>f[1])).size!==fields.length||Object.keys(values).length!==fields.length)throw Error('Field mismatch');for(const [t,k] of fields){const v=values[k];if(!(t==='string'?typeof v==='string':t==='bool'?typeof v==='boolean':t.startsWith('float')?finite(v)&&(t!=='float32'||Math.abs(v)<=3.402823466e38):Number.isInteger(v)&&v>=(t==='int32'?-2147483648:0)&&v<=(t==='int32'?2147483647:4294967295)))throw Error('Invalid '+k);}\n  preview={type,topic:p.destination,values};files[cls+'.msg']=def;code=`import json, sys\\nimport rclpy\\nfrom ${pkg}.msg import ${cls}\\nvalues = json.loads(${py(values)})\\nrclpy.init()\\nnode = rclpy.create_node('vss_gateway')\\ntry:\\n    msg = ${cls}()\\n${fields.map(([t,k])=>`    msg.${k} = ${t.startsWith('float')?'float(':''}values[${JSON.stringify(k)}]${t.startsWith('float')?')':''}`).join('\\n')}\\n    print(msg)\\n    if '--send' in sys.argv:\\n        pub = node.create_publisher(${cls}, ${JSON.stringify(String(p.destination||'/vehicle/telemetry'))}, 10)\\n        for _ in range(10):\\n            pub.publish(msg)\\n            rclpy.spin_once(node, timeout_sec=0.1)\\nfinally:\\n    node.destroy_node()\\n    rclpy.shutdown()\\n`;\n }else if(['mqtt','http'].includes(kind)){\n  const schema=JSON.parse(def);if(schema.type!=='object'||!schema.properties||schema.additionalProperties!==false)throw Error('Use object schema with additionalProperties:false');for(const k of Object.keys(values)){const t=schema.properties[k]?.type,v=values[k];if(!(t==='number'?finite(v):t==='integer'?Number.isInteger(v):t==='string'?typeof v==='string':t==='boolean'?typeof v==='boolean':false))throw Error('Invalid field '+k);}for(const [k,v] of Object.entries(values)){const rule=schema.properties[k];if(rule.minimum!==undefined&&v<rule.minimum||rule.maximum!==undefined&&v>rule.maximum||rule.enum!==undefined&&(!Array.isArray(rule.enum)||!rule.enum.includes(v)))throw Error('Schema constraint failed: '+k);if(typeof v==='string'&&(rule.minLength!==undefined&&[...v].length<rule.minLength||rule.maxLength!==undefined&&[...v].length>rule.maxLength))throw Error('Schema length failed: '+k);}for(const k of schema.required||[])if(!Object.hasOwn(values,k))throw Error('Missing '+k);preview={destination:p.destination,values};files['schema.json']=def;code=`import json, os, sys\\nvalues = json.loads(${py(values)})\\nprint(json.dumps(values))\\nif '--send' in sys.argv:\\n`+(kind==='mqtt'?`    from paho.mqtt.publish import single\\n    single(${JSON.stringify(String(p.destination||'vehicle/telemetry'))}, json.dumps(values), hostname=os.getenv('MQTT_HOST','localhost'), port=int(os.getenv('MQTT_PORT','1883')))\\n`:`    import urllib.request\\n    req = urllib.request.Request(${JSON.stringify(String(p.destination||'http://localhost:8080/telemetry'))}, data=json.dumps(values).encode(), headers={'Content-Type':'application/json'}, method='POST')\\n    with urllib.request.urlopen(req, timeout=10) as response:\\n        print(response.status)\\n`);\n }else throw Error('Unsupported protocol');\n if(meta!==undefined){preview.metadata=meta;files['sample-metadata.json']=JSON.stringify(meta,null,2);}files['adapter.py']=code;return {preview,files};\n}\n\ntry{msg.payload=generate(msg.payload);msg.statusCode=200}catch(e){msg.payload={error:e.message};msg.statusCode=400}msg.headers={\"Content-Type\":\"application/json\"};return msg;",
+    "outputs": 1,
+    "x": 470,
+    "y": 780,
+    "wires": [
+      [
+        "098476b8f7094403"
+      ]
+    ]
+  },
+  {
+    "id": "098476b8f7094403",
+    "type": "http response",
+    "z": "f5f3042577414fdb",
+    "name": "Protocol response",
+    "x": 770,
+    "y": 780,
+    "wires": []
+  }
+]
